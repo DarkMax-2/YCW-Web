@@ -5237,3 +5237,13 @@ main .eyebrow::before {
     transition: none;
   }
 }
+
+/* ===== GLOBAL TEXT SHRINK OVERRIDE ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 82%;
+}
+body {
+  font-size: 14px;
+}
