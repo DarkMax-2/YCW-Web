@@ -5153,21 +5153,26 @@ a,button,[role="button"] {
 
 @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
 
-.contact-text {
+.jx-r4 .jx-row__txt {
+  flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
-  padding-bottom: 12px;
   --p: 0;
   transition: --p .9s cubic-bezier(.6, 0, .3, 1);
+}
+.jx-r4 .jx-row__txt::-webkit-scrollbar { display: none; }
+.jx-r4 .jx-row__txt strong { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+
+.jx-r4 .jx-row__txt.scrolls {
+  padding-bottom: 12px;
   background:
     radial-gradient(ellipse calc(2.5px + 28px * var(--p) * (1 - var(--p))) 2.5px at calc(50% - 7px + 14px * var(--p)) 50%, #b8964f 85%, transparent 100%) 0 100% / 100% 8px no-repeat,
     radial-gradient(circle, rgba(184,150,79,.18) 0 1.6px, rgba(184,150,79,.6) 2px 2.5px, transparent 3px) calc(50% - 7px) 100% / 8px 8px no-repeat,
     radial-gradient(circle, rgba(184,150,79,.18) 0 1.6px, rgba(184,150,79,.6) 2px 2.5px, transparent 3px) calc(50% + 7px) 100% / 8px 8px no-repeat;
 }
-.contact-text.end { --p: 1; }
-.contact-text::-webkit-scrollbar { display: none; }
+.jx-r4 .jx-row__txt.end { --p: 1; }
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
