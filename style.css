@@ -5150,3 +5150,21 @@ a,button,[role="button"] {
 .jx-r4 .jx-ico i {
   font-size: 1.6rem;
 }
+
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.contact-text {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+  --p: 0;
+  transition: --p .9s cubic-bezier(.6, 0, .3, 1);
+  background:
+    radial-gradient(ellipse calc(2.5px + 28px * var(--p) * (1 - var(--p))) 2.5px at calc(50% - 7px + 14px * var(--p)) 50%, #b8964f 85%, transparent 100%) 0 100% / 100% 8px no-repeat,
+    radial-gradient(circle, rgba(184,150,79,.18) 0 1.6px, rgba(184,150,79,.6) 2px 2.5px, transparent 3px) calc(50% - 7px) 100% / 8px 8px no-repeat,
+    radial-gradient(circle, rgba(184,150,79,.18) 0 1.6px, rgba(184,150,79,.6) 2px 2.5px, transparent 3px) calc(50% + 7px) 100% / 8px 8px no-repeat;
+}
+.contact-text.end { --p: 1; }
+.contact-text::-webkit-scrollbar { display: none; }
