@@ -1452,3 +1452,8 @@
   $('#calClose').addEventListener('click', close);
   place();
 })();
+document.querySelectorAll('.contact-text').forEach(function (el) {
+  el.addEventListener('scroll', function () {
+    el.classList.toggle('end', el.scrollLeft > (el.scrollWidth - el.clientWidth) / 2);
+  }, { passive: true });
+});
