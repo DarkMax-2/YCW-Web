@@ -1452,16 +1452,3 @@
   place();
 })();
 
-  (function () {
-  var el = document.querySelector('.jx-r4 .jx-row__txt');
-  if (!el) return;
-  function check() {
-    el.classList.toggle('scrolls', el.scrollWidth > el.clientWidth + 1);
-  }
-  check();
-  window.addEventListener('load', check);
-  window.addEventListener('resize', check);
-  el.addEventListener('scroll', function () {
-    el.classList.toggle('end', el.scrollLeft > (el.scrollWidth - el.clientWidth) / 2);
-  }, { passive: true });
-})();
