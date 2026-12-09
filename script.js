@@ -1431,6 +1431,26 @@
     card.focus({ preventScroll: true });
   }, T(1650));
 }
+   function nextEvent() {
+    if (busy) return;
+    busy = true;
+    const origin = $('#calMore').getBoundingClientRect();
+    ev.querySelectorAll('.cal-piece').forEach((piece, i) => piece.animate(
+      [{ transform: 'none', opacity: 1 }, { transform: 'translate(60px, 50px) scale(.7) rotate(6deg)', opacity: 0 }],
+      { duration: T(320), delay: T(i * 50), easing: 'ease-in', fill: 'forwards' }
+    ));
+    setTimeout(() => {
+      cur.k = (cur.k + 1) % DATA[cur.m].length;
+      renderEvent();
+      shoot(origin, 0);
+      setTimeout(() => { busy = false; }, T(900));
+    }, T(520));
+  }
+
+  ev.addEventListener('click', (e) => { if (e.target.closest('#calMore')) nextEvent(); });
+  $('#calClose').addEventListener('click', close);
+  place();
+})();
 
   (function () {
   var el = document.querySelector('.jx-r4 .jx-row__txt');
